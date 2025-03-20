@@ -1,93 +1,24 @@
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
+- Line 3: Defines the namespace for this controller.
+- Line 5: Imports the `User` model to interact with the `users` database table.
+- Line 6: Imports the `Request` class to handle HTTP requests.
+- Line 7: Imports `Rule` to enforce unique constraints during
+- Line 12-16: Validates user input, ensuring `loginname` and `loginpassword` are provided.
+- Line 18-20:
+  - Attempts authentication using `name` and `password`.
+  - If authentication is successful, regenerates the session for security reasons (prevents session fixation attacks).
+- Line 22: Redirects the user to the homepage after login.
+- Line 25 -28:
+  - Logs the user out using `auth()->logout()`.
+  - Redirects to the homepage after logging out.
+- Line 30: Validates user input for registration
+- Line 31-35: 
+  - `name` → Required, must be between 3-10 characters, and unique in the `users` table.
+  - `email` → Required, must be a valid email format, and unique in the `users` table.
+  - `password` → Required, must be between 4-200 characters.
+- Line 36: Hashes the password using bcrypt() for security.
+- Line 37: Creates a new user in the database with the validated input.
+- Line 38: Automatically logs the user in after successful registration.
+- Line 39: Redirects to the homepage after registration.
 
 ```php
 1 <?php
