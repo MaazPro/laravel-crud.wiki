@@ -21,24 +21,6 @@
   - Assigns the logged-in user's ID (`auth()->id()`) to the new post.
   - Creates the post in the database (`Post::create($incomingFields)`).
   - Redirects to the homepage after post creation.
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
 
 ```php 
 1 <?php
