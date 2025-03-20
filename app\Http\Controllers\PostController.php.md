@@ -1,35 +1,44 @@
-Line 2:  Defines the namespace for this controller.
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
-Line :
+- Line 2: Defines the namespace for this controller.
+- Line 5: Imports the Post model to interact with the posts database table.
+- Line 6: Imports the Request class to handle HTTP requests.
+- Line 10: Deletes a post only if the authenticated user is the owner of that post.
+- Line 11: Checks if the logged-in user is the post owner.
+- Line 12: Deletes the post from the database.
+- Line 14: Redirects the user back to the homepage after deletion.
+- Line 17-20: Updates a post only if the logged-in user is the owner.
+- Line 22-25: Ensures the title and body fields are required.
+- Line 27-28: Removes any HTML tags to prevent script injections.
+- Line 30: Updates the post in the database.
+- Line 31: Redirects the user back to the homepage after updating the post.
+- Line 34-40: 
+  - Displays the post edit page, but only if the logged-in user is the owner.
+  - If not the owner, redirects to the homepage.
+  - Returns the edit-post view, passing the post data to be edited.
+- Line 42-53:
+  - Handles new post creation.
+  - Validates the title and body fields.
+  - Sanitizes input using `strip_tags()`.
+  - Assigns the logged-in user's ID (`auth()->id()`) to the new post.
+  - Creates the post in the database (`Post::create($incomingFields)`).
+  - Redirects to the homepage after post creation.
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
+- Line :
 
 ```php 
 1 <?php
