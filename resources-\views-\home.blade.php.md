@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-
+```php
     @auth
         <p>Congrats you are logged in</p>
         <form action="/logout" method="POST">
@@ -58,7 +58,7 @@
         </form>
     </div>
     @endauth
-
+```
 </body>
 </html>
 ```
