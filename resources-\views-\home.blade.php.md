@@ -1,93 +1,46 @@
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
+- Line 1,2,7:
+  - Defines the HTML structure with <html>, <head>, and <body>.
+  - Sets the character encoding (UTF-8) for universal text compatibility.
+  - Enables responsive design with meta viewport.
+  - The `<title>` tag sets the page title.
+- Line 9: Checks if the user is authenticated (logged in). If authenticated, shows the logout button and post management features.
+- Line 10: Displays a message confirming login.
+- Line 11-14: 
+  - Creates a logout button.
+  - Uses `@csrf` to prevent Cross-Site Request Forgery (CSRF) attacks.
+  - Method is `POST` because Laravel requires POST requests for actions like logout.
+- Line 15-23:
+  - Displays a form to create a new post.
+  - `@csrf` token is required for form security.
+  - The input fields accept:
+    - `title` (Post title)
+    - body (Post content)
+  - The form submits data via `POST` to `/create-post`.
+- Line 26: Loops through all posts using `@foreach($posts as $post)`.
+- Line 27: Each post is displayed inside a gray box.
+- Line 28: Displays the post title and author’s name.
+- Line 29: Renders post content.
+- Line 30: Links to the post editing page.
+- Line 31-35:
+  - Submits a DELETE request to `/delete-post/{post_id}`.
+  - Uses `@csrf` for security.
+  - `@method('DELETE')` spoofs a DELETE request (since HTML forms only support GET/POST).
+- Line 39: If the user is not logged in, show registration and login forms.
+- Line 40-49:
+  - Allows new users to register.
+  - Fields:
+    - `name`
+    - `email`
+    - `password`
+  - Submits data to `/register` via POST request
+- Line 50-58:
+  - Allows users to log in.
+  - Fields:
+    - `loginname` (Username)
+    - `loginpassword` (Password)
+  - Submits data to /login via POST request.
+- Line 59: Closes the `@auth` directive.
+
 ```html
 1 <html lang="en">
 2 <head>
