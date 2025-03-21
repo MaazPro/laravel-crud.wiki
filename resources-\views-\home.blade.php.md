@@ -14,7 +14,7 @@
   - `@csrf` token is required for form security.
   - The input fields accept:
     - `title` (Post title)
-    - body (Post content)
+    - `body` (Post content)
   - The form submits data via `POST` to `/create-post`.
 - Line 26: Loops through all posts using `@foreach($posts as $post)`.
 - Line 27: Each post is displayed inside a gray box.
