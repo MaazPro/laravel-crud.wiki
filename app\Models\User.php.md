@@ -1,93 +1,23 @@
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
+- Line 3: Specifies the namespace for the User model, placing it inside App\Models.
+- Line 6: Enables Eloquent model factory for creating test data.
+- Line 7: Makes this model usable for authentication.
+- Line 8: Allows the user to receive notifications.
+- Line 10: Defines the User model, which extends Authenticatable to support authentication.
+- Line 13: Uses `HasFactory` to generate fake user data for testing. Uses `Notifiable` to enable notifications for users.
+- Line 20-24:
+  - Specifies which fields can be mass-assigned using `User::create([...])`.
+  - Prevents mass-assignment vulnerabilities.
+- Line 31-34: 
+  - Specifies which fields should be hidden when converting a user object to JSON.
+  - Hides password for security reasons.
+- Line 41-48:
+  - Casts `email_verified_at` as a `datetime` so it can be used as a date.
+  - Casts `password` as `hashed` to ensure security.
+- Line 49-52:
+  - Defines a one-to-many relationship between `User` and `Post`.
+  - A user can have many posts linked through `user_id`.
+  - Allows fetching a user’s posts using `$user->usersCoolPosts`.
+
 ```php
 1 <?php
 2
