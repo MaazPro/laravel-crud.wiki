@@ -1,93 +1,33 @@
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
-- Line :
+- Line 3: Imports the `Post` model to interact with the posts table.
+- Line 4: Imports the Route facade for defining application routes.
+- Line 5: Imports the `PostController`, which handles post-related logic.
+- Line 6: Imports the `UserController`, which handles user authentication and registration.
+- Line 9: Defines a GET route for the homepage (/).
+- Line 11: Returns true if a user is authenticated.
+- Line 12: 
+  - If logged in, retrieves the user's posts.
+  - Fetches all posts by the logged-in user.
+  - `latest()` sorts posts in descending order.
+  - `get()` fetches the posts from the database.
+- Line 14: Returns the `home` view, passing the posts as a variable (`['posts' => $posts]`).
+- Line 17-19:
+  - These handle user authentication by mapping URLs to functions in UserController:
+    - `POST /register` → Calls `register()` → Registers a new user.
+    - `POST /logout` → Calls `logout()` → Logs out the user.
+    - `POST /login` → Calls `login()` → Logs in a user.
+- Line 22:
+  - `POST /create-post` → Calls `createPost()` in `PostController`.
+  - Handles form submission for creating a new blog post.
+- Line 23:
+  - `GET /edit-post/{post}` → Calls `showEditScreen()` in `PostController`.
+  - Displays the edit post form for the given post ID.
+- Line 24:
+  - `PUT /edit-post/{post}` → Calls `actuallyUpdatePost()` in `PostController`.
+  - Handles updating the post in the database.
+- Line 25:
+  - `DELETE /delete-post/{post}` → Calls `deletePost()` in `PostController`.
+  - Deletes the specified post.
+
 ```php
 1 <?php
 2
